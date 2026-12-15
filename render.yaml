@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: shoppersmcp
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: PUBLIC_URL
+        sync: false
+      - key: OKTA_ISSUER
+        sync: false
+      - key: OKTA_AUDIENCE
+        sync: false

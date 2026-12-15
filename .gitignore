@@ -1,0 +1,9 @@
+node_modules/
+dist/
+config/mcp.properties
+*.env
+.env
+*.log
+.claude/
+.DS_Store
+.vercel/

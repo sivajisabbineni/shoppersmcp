@@ -1,0 +1,17 @@
+# Copy to config/mcp.properties (gitignored) for local runs, or set the same
+# keys as environment variables (e.g. in the Render dashboard) for deployment.
+
+PORT=3000
+# Externally visible base URL of THIS server (used in resource metadata and WWW-Authenticate).
+PUBLIC_URL=http://localhost:3000
+
+# Okta Admin Console > Security > API > Authorization Servers > (your server) > Settings
+# "Issuer URI". Must be the CUSTOM server (.../oauth2/<id>), not the Org server.
+OKTA_ISSUER=https://your-org.okta.com/oauth2/aus1234567890abcdef
+# Same page, "Audience" field. Must equal the `aud` claim in issued tokens.
+OKTA_AUDIENCE=api://shoppersmcp
+
+# ---- Only used by the curl testing guide in README (not read by the server) ----
+# Okta Admin Console > Applications > (your test app) > General > Client Credentials
+OKTA_CLIENT_ID=
+OKTA_CLIENT_SECRET=
