@@ -91,3 +91,14 @@ npx @modelcontextprotocol/inspector
 ```
 
 Transport **Streamable HTTP**, URL `http://localhost:3000/mcp`. Either paste `$TOKEN` under *Authentication > Bearer Token*, or use the OAuth flow (the Inspector discovers Okta from the Protected Resource Metadata). Note that Okta does not support Dynamic Client Registration, so the OAuth flow requires pre-registering the Inspector as the OIDC app from step 3 and supplying its client ID.
+
+## Deploy to Vercel
+
+The Express app lives in `src/app.ts`. `api/index.ts` exports it as a serverless function and `vercel.json` rewrites all paths to it. The server is stateless, so it fits serverless.
+
+1. Import the GitHub repo in Vercel (Framework preset: Other).
+2. Set environment variables: `OKTA_ISSUER`, `OKTA_AUDIENCE`, and optionally `PUBLIC_URL` (defaults to the project's production URL).
+3. Deploy, then verify: `curl https://<project>.vercel.app/.well-known/oauth-protected-resource`.
+4. Optional: set `OKTA_AUDIENCE`/Okta resource settings to match the deployed URL if you use it as the audience.
+
+Or via CLI: `npx vercel --prod`. Notes: in-memory orders reset between invocations, and Vercel deployment protection must be disabled for the MCP endpoint to be reachable by clients.
